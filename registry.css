@@ -1,0 +1,62 @@
+.registry-bar,.registry-pagination,.registry-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.registry-bar{justify-content:space-between;margin-bottom:14px}
+#registry-content .registry-bar{justify-content:flex-start}
+.registry-bar [aria-pressed="true"]{background:var(--green);color:#fff}
+.registry-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:end;gap:12px;margin-bottom:16px}
+.registry-filters>label,.registry-searches>label,.registry-picker{display:grid;gap:5px;min-width:0;font-size:13px;align-content:start}
+.registry-searches{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.registry-searches input{min-height:42px;padding:8px 12px}
+.registry-filters :is(input,select){min-width:0;width:100%}
+.registry-multi{position:relative;align-self:stretch}
+.registry-multi summary{min-height:42px;padding:10px 12px;line-height:20px;background:#fff;border:1px solid var(--line);border-radius:7px;cursor:pointer}
+.registry-multi>div{position:absolute;z-index:4;top:100%;width:max(100%,220px);padding:10px;background:#fff;border:1px solid var(--line);border-radius:7px;box-shadow:0 8px 20px #132a2220}
+.registry-picker [data-target-field]>div{width:100%}
+.registry-multi input[type="search"]{min-height:34px;padding:5px 8px;margin-bottom:4px}
+.registry-choices{max-height:240px;overflow:auto}
+.registry-choices label{display:flex;align-items:start;gap:8px;padding:7px 3px;font-size:12px}
+.registry-choices input{width:auto;flex:none}
+.registry-picker select{padding-right:24px}
+.registry-table th button{font:inherit;color:inherit;border:0;background:transparent;min-height:0;padding:0;text-align:left}
+.registry-table td{min-width:95px;vertical-align:top}
+.registry-table td:first-child{min-width:145px}
+#registry-rows td:nth-child(2),.registry-card .registry-table td:nth-child(3){min-width:190px}
+.registry-actions{min-width:150px}
+.registry-actions button{padding:5px 9px;min-height:34px;font-size:11px}
+.registry-name{border:0;background:none;min-height:0;padding:0;text-align:left;text-decoration:underline;font-weight:600}
+.registry-active,.registry-table tr.registry-active:hover{background:#edf6eb;color:#234730}
+.registry-inactive,.registry-table tr.registry-inactive:hover{background:#fceeea;color:#802e2d}
+.registry-table tr[data-record]{cursor:pointer}
+.registry-grouping{min-height:42px}
+.registry-table .registry-composition-group{background:#edf1ec;cursor:pointer}
+.registry-table .registry-composition-group:hover{background:#e4ebe2}
+.registry-table .registry-composition-member td:first-child{padding-left:32px}
+.registry-card{width:min(1150px,95vw)}
+.registry-card .dialog-body>p{padding:10px;border-radius:6px}
+.registry-info{white-space:pre-line}
+.registry-pagination{justify-content:flex-end;padding:10px 16px}
+.registry-pagination>span:first-child{margin-right:auto}
+#registry-missing li{margin-bottom:8px}
+@media(max-width:720px){.registry-multi>div{position:static;width:100%}}
+
+#registry-active-filters:not(:empty){display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+#registry-active-filters button{border-radius:1rem;background:#edf3ea;padding:.35rem .75rem;overflow-wrap:anywhere}
+
+.registry-product-groups{display:block;margin-top:.25rem}
+
+#compare-panel{margin:1rem 0;padding:1rem;background:white;border:1px solid #dae2d9;border-radius:.6rem}
+#compare-panel [data-columns]{margin:.6rem 0}
+#compare-panel small{display:block;font-weight:normal}
+#compare-panel td,#compare-panel th{min-width:9rem}
+#compare-panel dialog{max-width:min(36rem,90vw);padding:1.25rem}
+#compare-panel .rating-doi{background:#e6f4e8;color:#14542a}
+#compare-panel .rating-independent{background:#fff0b8;color:#664c00}
+#compare-panel .rating-vendor{background:#ffe5df;color:#882a25}
+#compare-panel .rating-trial{background:#eff1f0;color:#34453e}
+
+#efficacy-panel>div,#efficacy-panel>details{margin-bottom:1rem}
+#efficacy-panel .registry-bar label{display:grid;gap:.35rem}
+#efficacy-panel .efficacy-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));align-items:end}
+#efficacy-panel .efficacy-filters label,#efficacy-panel .efficacy-filters select{min-width:0;width:100%}
+#efficacy-panel tbody th{font-size:inherit;letter-spacing:normal;color:inherit;text-transform:none;white-space:normal;min-width:11rem}
+#efficacy-panel td button{margin:.15rem .25rem .15rem 0}
+#efficacy-status{margin-block:1rem}

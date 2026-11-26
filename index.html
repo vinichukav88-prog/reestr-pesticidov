@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Реестр пестицидов</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./registry.css">
+  <script type="module" src="./standalone.mjs"></script>
+</head>
+<body>
+  <main class="workspace" style="margin-inline: auto">
+    <header class="heading">
+      <div>
+        <h1>Реестр пестицидов</h1>
+        <p>Поиск препаратов и регламентов применения.</p>
+      </div>
+    </header>
+    <p id="start-note">Загрузка реестра…</p>
+    <div id="registry-root"></div>
+  </main>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

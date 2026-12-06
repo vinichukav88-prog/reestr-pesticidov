@@ -1,3 +1,4 @@
+globalThis.ppReleaseInfo={"version":1,"salt":"hY6urhiALfNtQS3qSsCSsw==","wrapIv":"+W2safPhh4tvcUVq","dataIv":"GDHDp14genTZCq8t","wrapped":"H7WmmJ9RHi3as38gY08BTxoYlU0oYDyuTBmLjiKPdFT3br55egMdHPS0cEFfwzXu","bytes":22785625,"start":188,"digest":"251d261de211d7939357137f713cf98918b8df594bc12c43c00b9d2aa7fae02e"};
 /*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
@@ -32,18 +33,76 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function stretch(password, salt) {
     return crypto.subtle.deriveBits({name:'PBKDF2', salt, iterations:600000, hash:'SHA-256'}, password, 256);
   }
-  let encryptedRelease;
-  async function readRelease() {
-    const response = await fetch('./release.bin', {cache:'no-cache'});
-    if (!response.ok) throw Error('Не удалось загрузить приложение. Повторите вход.');
-    const bytes = await response.arrayBuffer();
-    const header = new DataView(bytes);
-    if (header.getUint32(0)!==0x50504731) throw Error('Не удалось прочитать выпуск приложения.');
-    const size = header.getUint32(4);
-    if (size>4096 || 8+size>=bytes.byteLength) throw Error('Файл выпуска повреждён.');
-    const config = JSON.parse(decode.decode(new Uint8Array(bytes,8,size)));
-    if (config.version!==1) throw Error('Обновите страницу для открытия этого выпуска.');
-    return {config, body:new Uint8Array(bytes,8+size)};
+  async function readRelease(config) {
+    const url='./release.bin?v='+config.digest.slice(0,16);
+    const bytes=new Uint8Array(config.bytes);
+    const partSize=256*1024;
+    const cancel=new AbortController();
+    const sizes=new Map();
+    function progress(start,count) {
+      sizes.set(start,count);
+      let received=0;
+      for(const size of sizes.values()) received+=size;
+      feedback.textContent='Загрузка приложения · '+Math.floor(100*received/bytes.length)+' %';
+    }
+    async function part(start,end,headers) {
+      const controller=new AbortController();
+      const abort=()=>controller.abort();
+      cancel.signal.addEventListener('abort',abort,{once:true});
+      let timer;
+      const reset=()=>{clearTimeout(timer);timer=setTimeout(abort,45000);};
+      reset();
+      try {
+        const response=await fetch(url,{headers,signal:controller.signal});
+        if(!response.ok) throw Error('Не удалось скачать выпуск приложения.');
+        const whole=response.status===200&&start===0;
+        if(!whole && (response.status!==206 || response.headers.get('Content-Range')!=='bytes '+start+'-'+end+'/'+bytes.length)) {
+          throw Error('Сервер вернул другой фрагмент выпуска.');
+        }
+        const stop=whole?bytes.length:end+1;
+        let pos=start;
+        const reader=response.body.getReader();
+        for(;;) {
+          reset();
+          const {done,value}=await reader.read();
+          if(done)break;
+          if(pos+value.length>stop)throw Error('Размер выпуска изменился.');
+          bytes.set(value,pos);pos+=value.length;progress(start,pos-start);
+        }
+        if(pos!==stop)throw Error('Загрузка прервалась.');
+        return whole;
+      } finally {
+        clearTimeout(timer);controller.abort();cancel.signal.removeEventListener('abort',abort);
+      }
+    }
+    async function range(start) {
+      const end=Math.min(start+partSize,bytes.length)-1;
+      for(let attempt=0;attempt<3;attempt++) {
+        try{return await part(start,end,{Range:'bytes='+start+'-'+end});}
+        catch(error){if(cancel.signal.aborted||attempt===2)throw error;}
+      }
+    }
+    progress(0,0);
+    try {
+      let whole;
+      try { whole=await range(0); }
+      catch { whole=await part(0,bytes.length-1,{}); }
+      if(!whole) {
+        let next=partSize;
+        async function worker() {
+          while(next<bytes.length&&!cancel.signal.aborted) {
+            const start=next;next+=partSize;await range(start);
+          }
+        }
+        await Promise.all(Array.from({length:6},worker));
+      }
+      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+      if(hash!==config.digest)throw Error('Контрольная сумма выпуска не совпала.');
+    } catch {
+      throw Error('Не удалось полностью загрузить выпуск. Проверьте соединение и повторите вход.');
+    } finally {cancel.abort();}
+    feedback.textContent='Открываем приложение…';
+    return bytes.subarray(config.start);
   }
   // Saves stay encrypted synchronously, preserving the app's existing write/error semantics.
   async function protectedStorage(password) {
@@ -144,17 +203,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     try{
       const password=await crypto.subtle.importKey('raw',utf8.encode(input.value),'PBKDF2',false,['deriveBits']);
       input.value='';
-      encryptedRelease ??= await readRelease();
-      const {config,body}=encryptedRelease;
+      const config=globalThis.ppReleaseInfo;
       const wrap=await crypto.subtle.importKey('raw',await stretch(password,from64(config.salt)),'AES-GCM',false,['decrypt']);
       let raw;
       try{raw=await crypto.subtle.decrypt(aes(config.wrapIv,'plant-pages/key/v1'),wrap,from64(config.wrapped));}
       catch{throw Error('Неверный пароль. Попробуйте ещё раз.');}
       const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+      const body=await readRelease(config);
       const plain=await crypto.subtle.decrypt(aes(config.dataIv,'plant-pages/archive/v1'),key,body);
       const [zip,storage]=await Promise.all([JSZip.loadAsync(plain),protectedStorage(password)]);
       await launch(zip,storage);
-      encryptedRelease=null;
     }catch(error){
       if(form.isConnected){
         feedback.textContent=error.message||'Не удалось открыть приложение.';

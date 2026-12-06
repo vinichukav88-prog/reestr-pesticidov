@@ -93,17 +93,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
     progress(0,0);
     try {
-      let whole;
-      try { whole=await range(0); }
-      catch { sizes.clear();whole=await part(0,0,bytes.length-1,false); }
-      if(!whole) {
-        let next=partSize;
+      try {
+        await part(0,0,bytes.length-1,false);
+      } catch {
+        const saved=sizes.get(0)||0;
+        sizes.clear();
+        for(let start=0;start<saved;start+=partSize)sizes.set(start,Math.min(partSize,saved-start));
+        let next=Math.floor(saved/partSize)*partSize;
         async function worker() {
           while(next<bytes.length&&!cancel.signal.aborted) {
             const start=next;next+=partSize;await range(start);
           }
         }
-        await Promise.all(Array.from({length:6},worker));
+        await Promise.all(Array.from({length:3},worker));
       }
       const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
       if(hash!==config.digest)throw Error('Контрольная сумма выпуска не совпала.');

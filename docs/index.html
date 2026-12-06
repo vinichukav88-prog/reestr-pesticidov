@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Вход</title>
+<style id="login-style">
+*{box-sizing:border-box}body{margin:0;color:#214c3f;background:#f8f8f3;font:16px system-ui,sans-serif}
+main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
+form{width:min(100%,350px);display:grid;gap:12px}label{font-size:1.16rem;font-weight:650}
+input,button{width:100%;height:46px;font:inherit;border-radius:6px}
+input{background:white;border:1px solid #809b83;color:#183c32;padding:0 12px}input:focus{outline:2px solid #819f72;outline-offset:1px}
+button{background:#1d5142;color:white;font-weight:650;border:0;cursor:pointer}button:disabled{opacity:.7}
+[role=status]{font-size:.92rem;margin:0}[role=status]:empty{display:none}
+</style>
+<script defer src="unlock.js"></script>
+</head><body>
+<main><form id="gate" method="post"><label for="password">Введите пароль</label>
+<input id="password" type="password" autocomplete="current-password" required autofocus>
+<button type="submit">Войти</button><p id="feedback" role="status" aria-live="polite"></p></form></main>
+</body></html>

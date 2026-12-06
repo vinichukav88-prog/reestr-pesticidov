@@ -1,4 +1,4 @@
-globalThis.ppReleaseInfo={"version":1,"salt":"hY6urhiALfNtQS3qSsCSsw==","wrapIv":"+W2safPhh4tvcUVq","dataIv":"GDHDp14genTZCq8t","wrapped":"H7WmmJ9RHi3as38gY08BTxoYlU0oYDyuTBmLjiKPdFT3br55egMdHPS0cEFfwzXu","bytes":22785625,"start":188,"digest":"251d261de211d7939357137f713cf98918b8df594bc12c43c00b9d2aa7fae02e"};
+globalThis.ppReleaseInfo={"version":1,"salt":"Ge7GVZlVdanTjgg3Y37/wQ==","wrapIv":"J3pYTXX3qkNcsits","dataIv":"lixItBp2hjBnDVvC","wrapped":"g/XXm/FYVKK2WfXzmYsgzvq2krRLVZ9nP5kcMd6p/gzyaMXP1QVCttCk0Gn8esR0","bytes":644409,"start":188,"digest":"8fb4256c39fd96839a3c5152b6d71b915021797ce7a211cbc40199acfdf0b69f"};
 /*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
@@ -33,19 +33,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function stretch(password, salt) {
     return crypto.subtle.deriveBits({name:'PBKDF2', salt, iterations:600000, hash:'SHA-256'}, password, 256);
   }
-  async function readRelease(config) {
-    const url='./release.bin?v='+config.digest.slice(0,16);
+  async function readRelease(config,display) {
+    const url='./'+(config.file||'release.bin')+'?v='+config.digest.slice(0,16);
     const bytes=new Uint8Array(config.bytes);
-    const partSize=256*1024;
+    const partSize=96*1024;
     const cancel=new AbortController();
     const sizes=new Map();
     function progress(start,count) {
       sizes.set(start,count);
       let received=0;
       for(const size of sizes.values()) received+=size;
-      feedback.textContent='Загрузка приложения · '+Math.floor(100*received/bytes.length)+' %';
+      if(display)display(Math.floor(100*received/bytes.length));
     }
-    async function part(start,end,headers) {
+    async function part(block,start,end,useRange) {
       const controller=new AbortController();
       const abort=()=>controller.abort();
       cancel.signal.addEventListener('abort',abort,{once:true});
@@ -53,7 +53,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const reset=()=>{clearTimeout(timer);timer=setTimeout(abort,45000);};
       reset();
       try {
-        const response=await fetch(url,{headers,signal:controller.signal});
+        const headers=useRange?{Range:'bytes='+start+'-'+end}:{};
+        const response=await fetch(useRange?url+'&offset='+start:url,{headers,signal:controller.signal});
         if(!response.ok) throw Error('Не удалось скачать выпуск приложения.');
         const whole=response.status===200&&start===0;
         if(!whole && (response.status!==206 || response.headers.get('Content-Range')!=='bytes '+start+'-'+end+'/'+bytes.length)) {
@@ -67,7 +68,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           const {done,value}=await reader.read();
           if(done)break;
           if(pos+value.length>stop)throw Error('Размер выпуска изменился.');
-          bytes.set(value,pos);pos+=value.length;progress(start,pos-start);
+          bytes.set(value,pos);pos+=value.length;progress(block,pos-block);
         }
         if(pos!==stop)throw Error('Загрузка прервалась.');
         return whole;
@@ -77,16 +78,24 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
     async function range(start) {
       const end=Math.min(start+partSize,bytes.length)-1;
-      for(let attempt=0;attempt<3;attempt++) {
-        try{return await part(start,end,{Range:'bytes='+start+'-'+end});}
-        catch(error){if(cancel.signal.aborted||attempt===2)throw error;}
+      let failures=0;
+      while(!cancel.signal.aborted) {
+        const saved=sizes.get(start)||0;
+        if(start+saved===end+1)return false;
+        try {return await part(start,start+saved,end,true);}
+        catch(error){
+          const received=sizes.get(start)||0;
+          if(received>partSize){sizes.set(start,0);throw error;}
+          failures=received>saved?0:failures+1;
+          if(failures===5||cancel.signal.aborted)throw error;
+        }
       }
     }
     progress(0,0);
     try {
       let whole;
       try { whole=await range(0); }
-      catch { whole=await part(0,bytes.length-1,{}); }
+      catch { sizes.clear();whole=await part(0,0,bytes.length-1,false); }
       if(!whole) {
         let next=partSize;
         async function worker() {
@@ -101,8 +110,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     } catch {
       throw Error('Не удалось полностью загрузить выпуск. Проверьте соединение и повторите вход.');
     } finally {cancel.abort();}
-    feedback.textContent='Открываем приложение…';
-    return bytes.subarray(config.start);
+    return bytes.subarray(config.start||0);
   }
   // Saves stay encrypted synchronously, preserving the app's existing write/error semantics.
   async function protectedStorage(password) {
@@ -140,18 +148,66 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return {vaultLocal:adapter(window.localStorage,'local'),vaultSession:adapter(window.sessionStorage,'session'),
       changed:(event,name,last)=>event.storageArea===window.localStorage && event.key===physical('local',name) && open(event.newValue,'local:'+name)!==last};
   }
-  async function launch(zip, storage) {
+  async function launch(zip, storage, key) {
     const urls=new Map();
     const fileName=path=>String(path).replace(/^\.\//,'').split(/[?#]/,1)[0];
+    const groups=JSON.parse(await zip.file('protected-assets.json').async('string'));
+    const groupFor=new Map(),documents=new Map(),downloads=new Map();
+    for(const [id,group] of Object.entries(groups))for(const name of group.files){
+      groupFor.set(name,id);
+      if(name.endsWith('.pdf'))documents.set(id,name);
+    }
+    async function entry(name,display) {
+      const bundled=zip.file(name);
+      if(bundled)return bundled;
+      const id=groupFor.get(name);
+      if(!id)return null;
+      if(!downloads.has(id)){
+        const group=groups[id];
+        const load=async()=>{
+          const encrypted=await readRelease({...group,file:id},display);
+          const plain=await crypto.subtle.decrypt(aes(group.iv,id),key,encrypted);
+          return JSZip.loadAsync(plain);
+        };
+        downloads.set(id,load().catch(error=>{downloads.delete(id);throw error;}));
+      }
+      return (await downloads.get(id)).file(name);
+    }
     async function readAsset(path) {
-      const file=zip.file(fileName(path));
+      const file=await entry(fileName(path));
       if (!file) return new Response(null,{status:404});
       return new Response(await file.async('uint8array'),{headers:{'Content-Type':'application/json;charset=utf-8'}});
     }
     function assetUrl(path) {
-      const url=urls.get(fileName(path));
+      const name=fileName(path),url=urls.get(name);
+      if(!url&&name.endsWith('.pdf')&&groupFor.has(name)){
+        const link=new URL('.',location.href);
+        link.searchParams.set('document',groupFor.get(name));
+        return link.href;
+      }
       if (!url) throw Error('Файл отсутствует в защищённом выпуске.');
       return url;
+    }
+    async function getAssetUrl(path,display) {
+      const name=fileName(path);
+      if(!urls.has(name)){
+        const file=await entry(name,display);
+        if(!file)throw Error('Файл отсутствует в защищённом выпуске.');
+        const type=name.endsWith('.pdf')?'application/pdf':'text/javascript';
+        const blob=new Blob([await file.async('uint8array')],{type});
+        if(!urls.has(name))urls.set(name,URL.createObjectURL(blob));
+      }
+      return urls.get(name);
+    }
+    async function showDocument(target,name,hash) {
+      try{
+        target.document.title='Документ реестра';
+        const status=target.document.createElement('p');
+        target.document.body.replaceChildren(status);
+        status.textContent='Загрузка PDF…';
+        const url=await getAssetUrl(name,n=>{status.textContent='Загрузка PDF · '+n+' %';});
+        if(!target.closed)target.location.replace(url+hash);
+      }catch{if(!target.closed)target.document.body.textContent='Не удалось скачать PDF. Откройте документ ещё раз.';}
     }
     for(const file of Object.values(zip.files)) {
       const type=file.name.endsWith('.pdf')?'application/pdf':
@@ -159,11 +215,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         file.name.endsWith('.html')&&file.name!=='index.html'?'text/html':null;
       if(type) urls.set(file.name,URL.createObjectURL(new Blob([await file.async('uint8array')],{type})));
     }
-    globalThis.ppHostedResources = Object.freeze({...storage,readAsset,assetUrl});
+    globalThis.ppHostedResources = Object.freeze({...storage,readAsset,assetUrl,getAssetUrl});
     const imports={};
     for(const [name,url] of urls) if(name.endsWith('.mjs')) imports['pp/'+name]=url;
     imports['pp/resources']=URL.createObjectURL(new Blob([
-      'export const {readAsset,assetUrl,vaultLocal,vaultSession,changed}=globalThis.ppHostedResources;'
+      'export const {readAsset,assetUrl,getAssetUrl,vaultLocal,vaultSession,changed}=globalThis.ppHostedResources;'
     ],{type:'text/javascript'}));
     const map=document.createElement('script');
     map.type='importmap';map.textContent=JSON.stringify({imports});document.head.append(map);
@@ -183,6 +239,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     document.querySelector('#login-style').remove();
     document.title=html.title;
     document.body.replaceWith(document.importNode(html.body,true));
+    const handleDocument=event=>{
+      if(event.type==='auxclick'&&event.button!==1)return;
+      const link=event.target.closest?.('a[href]');
+      if(!link)return;
+      const url=new URL(link.href),name=documents.get(url.searchParams.get('document'));
+      if(!name||url.origin!==location.origin||url.pathname!==new URL('.',location.href).pathname)return;
+      event.preventDefault();
+      const target=window.open('about:blank','_blank');
+      if(!target){location.assign(url.href);return;}
+      target.opener=null;
+      void showDocument(target,name,url.hash);
+    };
+    document.addEventListener('click',handleDocument);
+    document.addEventListener('auxclick',handleDocument);
     const logout=document.createElement('button');
     logout.textContent='Выйти';logout.className='secondary';logout.onclick=()=>location.reload();
     document.querySelector('#save-status').after(logout);
@@ -193,6 +263,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     },{once:true});
     window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
     await import('pp/app.mjs');
+    const requested=documents.get(new URL(location.href).searchParams.get('document'));
+    if(requested)await showDocument(window,requested,location.hash);
   }
 
   form.addEventListener('submit',async event=>{
@@ -209,10 +281,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       try{raw=await crypto.subtle.decrypt(aes(config.wrapIv,'plant-pages/key/v1'),wrap,from64(config.wrapped));}
       catch{throw Error('Неверный пароль. Попробуйте ещё раз.');}
       const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-      const body=await readRelease(config);
+      const body=await readRelease(config,n=>{feedback.textContent='Загрузка приложения · '+n+' %';});
+      feedback.textContent='Открываем приложение…';
       const plain=await crypto.subtle.decrypt(aes(config.dataIv,'plant-pages/archive/v1'),key,body);
       const [zip,storage]=await Promise.all([JSZip.loadAsync(plain),protectedStorage(password)]);
-      await launch(zip,storage);
+      await launch(zip,storage,key);
     }catch(error){
       if(form.isConnected){
         feedback.textContent=error.message||'Не удалось открыть приложение.';

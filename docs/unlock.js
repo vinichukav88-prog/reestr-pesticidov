@@ -1,4 +1,4 @@
-globalThis.ppReleaseInfo={"version":1,"salt":"5yxmh7Jv67GfF1SXT1m8vw==","wrapIv":"Qg0HEwYD4fQtnyyX","dataIv":"rElrM02J6Wl+YHDH","wrapped":"v/ydRHoVYlxHsVE4V0/GNZ7GQxiK4OBk/lDDGPdp+ZD/LxX4wxD6HVnRNcUuFYyW","bytes":774725,"start":188,"digest":"523ae6214be103688e747e7fe50192c460be997df39f289c9fd0a84298ddab63"};
+globalThis.ppReleaseInfo={"version":1,"salt":"3UU3LoQyeZw1zpQ5WYyScg==","wrapIv":"1xnDBwOpqWnvyM/B","dataIv":"OTUXjMbhaT4QnRHG","wrapped":"0o3CFol2b1FFHPtETzi6iTUtF5gCS33R7/vQljx7wIh/xzSoefrzfrjKQrdGEBcz","bytes":860675,"start":188,"digest":"cc19852fa2dbe5360657f547959cb55242410632308c612c2dbbfeb1ef7d56fe"};
 /*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
@@ -256,7 +256,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     document.addEventListener('click',handleDocument);
     document.addEventListener('auxclick',handleDocument);
     const logout=document.createElement('button');
-    logout.textContent='Выйти';logout.className='secondary';logout.onclick=()=>location.reload();
+    logout.id='session-logout';logout.textContent='Выйти';logout.className='secondary';logout.onclick=()=>location.reload();
     document.querySelector('#save-status').after(logout);
     window.addEventListener('pagehide',()=>{
       for(const url of urls.values()) URL.revokeObjectURL(url);

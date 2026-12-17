@@ -1,4 +1,4 @@
-globalThis.ppReleaseInfo={"version":1,"salt":"VMYjLxY+Rn6EGvA0fE0sAw==","wrapIv":"7R4LUPCAU2VGLp1y","dataIv":"f+zrusg9Ne/Llfra","wrapped":"BiU5mtAX5ZcRpv2HDnAovssHT/+iHMmnpFJ8h6IKxoULAA2ZM5WxWYssD1RDe26Y","bytes":896462,"start":188,"digest":"92f8fefe3746b82505a53dca0d07b14ed14a0f78a7281c16b6d970986f5b755f"};
+globalThis.ppReleaseInfo={"version":1,"salt":"VMYjLxY+Rn6EGvA0fE0sAw==","wrapIv":"7R4LUPCAU2VGLp1y","dataIv":"f+zrusg9Ne/Llfra","wrapped":"BiU5mtAX5ZcRpv2HDnAovssHT/+iHMmnpFJ8h6IKxoULAA2ZM5WxWYssD1RDe26Y","bytes":896462,"start":188,"digest":"92f8fefe3746b82505a53dca0d07b14ed14a0f78a7281c16b6d970986f5b755f","partSize":32017,"parts":["32610ead6074daec172681c5ae6626f47c6f47510fe8c2f57e7a6a5533f1d351","5e5c62d6b341d13f7c9f15ae1f18a59da3a4f37ad908dfc7aae464f1edb33aaa","e0b1980f11c6a6e8cdff08e0ef0afb37084371061952cf80dc0eacd9171fbbd4","4168cd17406c836161f02356c60c818a07986daa3102958625e159c1630973c2","43860af5d43713f7ab66de34d57bc3095946fd13ca08d152eb70200ff91a2955","a12ece23e33e0080ff3f30b1ec63c57a5b8505dfd062c1e4b7f216799c3e4003","ac4dae4a39d86d08d5e8263950ae472283a5c46a6d3bcdc28125d1c70800fed5","7432b296bad278d1e5bf03cea20e4d9e8903d656bc8d65911b475dce6ef46f10","76cc61f3bb474c05af214fd5394fa376fbc8fbccc9d04a327f8c81db9b0fa8eb","8ac97fef46829d5c7d662f40643442c5ce0bbbf50e8d1ad62b89941660df9ec7","4846072b91470f2e750498591cdda62a2f061a6a4b30cc2856cd5e1f00c835a4","e9bb8b052d123e9ac7e05ca5721aa739f2864aefcc3db19220b06d24f13bbed9","aced504bc3b117507af548924e488bb919aca57e9432aebdef3f2df0740f9881","b98c369828f474c3fd85ef29d5fd96ebf5ba19db0982a955afea7ab87d58d1f2","e940b24d44c7b4eaafcafdbb23c501bcf34003cad1bfd7c38af1bbc5ede479d7","42c0d168353b9932a739d9b812604a5a024aab32a9108d30e77c0fc603cbddd0","35af048c56c34a693e5f9736445422b99a3860fe9fa6863da3f869e52924ec7b","fdd07778f65873deef49ddeed0db195979d17a3dba055fa56d0cad8b1bc5f37d","9e481b3e7f7c444043e05f0031a3e86f01e01d0056ec9fdbccf24ca8a170649a","1a39cca67c92616f782265ce2211ed89ae33561986f4a662907f302a34f1a53f","7540dbda1ffb76a3e9855b4637cee01362189ec3ab007275ad34ce1e2c331bb1","62a131eb8000ec8d52842e5562792de34d46212877c3ae484197250c27ae4f83","eff06bf9c8736efe35956e34fc567175a8136e4ef42e72eff5b0ea5914547f77","655abda1d27a2e5da5e4c5a32cd2be9521a736151ef1ae1d087bb134d4e6a608","c0af8ed48225f038cfc46741634db647c5ea792b5cec51b85d570b41cd09358a","e8db8a0f1250b7f606c128fe6b4964cfc86f8621d11f6c5d7050dfb06f5e89bd","ff6a2254c8c9349aaf4e1c40ee40d96a51b4987d68beffc393d6873f717db233","911a5c47b2c31a48f272a0890b49eaf5ca9005ef95fd39391de33051ab499c08"]};
 /*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
@@ -21,6 +21,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const input = document.querySelector('#password');
   const submit = form.querySelector('button');
   const feedback = document.querySelector('#feedback');
+  const loading = document.querySelector('#loading');
+  const reload = document.querySelector('#reload');
   const utf8 = new TextEncoder();
   const decode = new TextDecoder('utf-8', {fatal:true});
   const from64 = str => Uint8Array.from(atob(str), char => char.charCodeAt(0));
@@ -32,6 +34,94 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const aes = (iv, purpose) => ({name:'AES-GCM', iv:from64(iv), additionalData:utf8.encode(purpose)});
   function stretch(password, salt) {
     return crypto.subtle.deriveBits({name:'PBKDF2', salt, iterations:600000, hash:'SHA-256'}, password, 256);
+  }
+  async function sha256(bytes) {
+    const digest=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+  }
+  async function readStartup(config,display) {
+    const {parts,partSize,digest}=config;
+    const bytes=new Uint8Array(config.bytes);
+    const prefix='pp-startup:'+new URL('.',location.href).pathname+':';
+    const cacheName=prefix+digest;
+    // Cache ciphertext only. An unavailable or full browser cache is optional.
+    let cache;
+    try{cache=await caches.open(cacheName);}catch{}
+    const progress=parts.map(()=>0);
+    let next=0, last=-1;
+    function update(index,received) {
+      progress[index]=received;
+      const percent=Math.min(99,Math.floor(100*progress.reduce((a,b)=>a+b,0)/bytes.length));
+      if(percent>last){last=percent;display(percent);}
+    }
+    async function getPart(index) {
+      const start=index*partSize, end=Math.min(bytes.length,start+partSize);
+      const dest=bytes.subarray(start,end);
+      const url='./startup/'+index+'.bin?v='+parts[index].slice(0,16);
+      if(cache){
+        try{
+          const hit=await cache.match(url);
+          if(hit){
+            const stored=new Uint8Array(await hit.arrayBuffer());
+            if(stored.length===dest.length&&await sha256(stored)===parts[index]){
+              dest.set(stored);update(index,dest.length);return;
+            }
+            await cache.delete(url);
+          }
+        }catch{}
+      }
+      for(let attempt=0;attempt<5;attempt++){
+        if(attempt)await new Promise(resolve=>setTimeout(resolve,400*2**(attempt-1)));
+        const controller=new AbortController();
+        let timer;
+        const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),attempt?35000:20000);};
+        try{
+          reset();
+          // Alternate two independent paths. A new query avoids a cached
+          // truncated response and lets a partially deployed site recover.
+          const range=attempt%2===1;
+          const route=range?'./release.bin?v='+digest.slice(0,16)+'&offset='+start+'&size='+dest.length:url;
+          const response=await fetch(route+(attempt?'&retry='+Date.now():''),{
+            signal:controller.signal,cache:attempt?'no-store':'default',
+            headers:range?{Range:'bytes='+start+'-'+(end-1)}:{}
+          });
+          if(range?(response.status!==206||response.headers.get('Content-Range')!=='bytes '+start+'-'+(end-1)+'/'+bytes.length)
+                   :response.status!==200)throw Error('Неверный ответ при загрузке части приложения.');
+          const reader=response.body.getReader();
+          let size=0;
+          for(;;){
+            reset();
+            const {done,value}=await reader.read();
+            if(done)break;
+            dest.set(value,size);size+=value.length;
+            update(index,size);
+          }
+          if(size!==dest.length||await sha256(dest)!==parts[index])throw Error('Часть приложения повреждена.');
+          if(cache)try{await cache.put(url,new Response(dest));}catch{}
+          return;
+        }catch{
+          progress[index]=0;
+        }finally{
+          clearTimeout(timer);controller.abort();
+        }
+      }
+      throw Error('Не удалось загрузить часть приложения. Повторите вход или обновите страницу.');
+    }
+    let failure;
+    async function worker(){
+      while(!failure&&next<parts.length){
+        try{await getPart(next++);}catch(error){failure=error;}
+      }
+    }
+    display(0);
+    await Promise.all(Array.from({length:6},worker));
+    if(failure)throw failure;
+    if(await sha256(bytes)!==digest)throw Error('Версия приложения изменилась. Обновите страницу.');
+    if(cache)try{
+      for(const name of await caches.keys())if(name.startsWith(prefix)&&name!==cacheName)await caches.delete(name);
+    }catch{}
+    display(100);
+    return bytes.subarray(config.start);
   }
   async function readRelease(config,display) {
     const url='./'+(config.file||'release.bin')+'?v='+config.digest.slice(0,16);
@@ -107,7 +197,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         }
         await Promise.all(Array.from({length:3},worker));
       }
-      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+      const hash=await sha256(bytes);
       if(hash!==config.digest)throw Error('Контрольная сумма выпуска не совпала.');
     } catch {
       throw Error('Не удалось полностью загрузить выпуск. Проверьте соединение и повторите вход.');
@@ -274,6 +364,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if(submit.disabled||!input.value)return;
     if(!window.crypto?.subtle){feedback.textContent='Для входа откройте сайт по HTTPS в современном браузере.';return;}
     submit.disabled=true;feedback.textContent='Открываем приложение…';
+    if(reload)reload.hidden=true;
     try{
       const password=await crypto.subtle.importKey('raw',utf8.encode(input.value),'PBKDF2',false,['deriveBits']);
       input.value='';
@@ -283,13 +374,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       try{raw=await crypto.subtle.decrypt(aes(config.wrapIv,'plant-pages/key/v1'),wrap,from64(config.wrapped));}
       catch{throw Error('Неверный пароль. Попробуйте ещё раз.');}
       const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-      const body=await readRelease(config,n=>{feedback.textContent='Загрузка приложения · '+n+' %';});
+      const body=await readStartup(config,n=>{
+        if(loading){loading.hidden=false;loading.value=n;}
+        feedback.textContent='Загрузка приложения · '+n+' %';
+      });
       feedback.textContent='Открываем приложение…';
       const plain=await crypto.subtle.decrypt(aes(config.dataIv,'plant-pages/archive/v1'),key,body);
       const [zip,storage]=await Promise.all([JSZip.loadAsync(plain),protectedStorage(password)]);
       await launch(zip,storage,key);
     }catch(error){
       if(form.isConnected){
+        if(reload&&loading&&!loading.hidden)reload.hidden=false;
+        if(loading)loading.hidden=true;
         feedback.textContent=error.message||'Не удалось открыть приложение.';
         submit.disabled=false;input.focus();
       }else{
@@ -297,6 +393,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       }
     }
   });
+  feedback.textContent='';
+  submit.disabled=false;
 })();
 
 ;

@@ -1,25 +1,40 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<title>Вход</title>
-<style id="login-style">
-*{box-sizing:border-box}body{margin:0;color:#214c3f;background:#f8f8f3;font:16px system-ui,sans-serif}
-main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
-form{width:min(100%,350px);display:grid;gap:12px}label{font-size:1.16rem;font-weight:650}
-input,button{width:100%;height:46px;font:inherit;border-radius:6px}
-input{background:white;border:1px solid #809b83;color:#183c32;padding:0 12px}input:focus{outline:2px solid #819f72;outline-offset:1px}
-button{background:#1d5142;color:white;font-weight:650;border:0;cursor:pointer}button:disabled{opacity:.7}
-[role=status]{font-size:.92rem;margin:0}[role=status]:empty{display:none}
-progress{width:100%;height:8px;accent-color:#1d5142}#reload{background:white;color:#1d5142;border:1px solid #809b83}
-</style>
-</head><body>
-<main><form id="gate" method="post"><label for="password">Введите пароль</label>
-<input id="password" type="password" autocomplete="current-password" required autofocus>
-<button type="submit" disabled>Войти</button>
-<progress id="loading" max="100" hidden aria-label="Загрузка приложения"></progress>
-<p id="feedback" role="status" aria-live="polite">Подготовка входа…</p>
-<button type="button" id="reload" hidden onclick="location.reload()">Обновить страницу</button>
-</form></main>
-<script defer src="unlock.js?v=8884d7421d8ff539" onerror="document.getElementById('feedback').textContent='Не удалось загрузить страницу входа.';document.getElementById('reload').hidden=false"></script>
-</body></html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#193f32">
+<meta name="referrer" content="no-referrer">
+<title>Защита растений — реестры и таблицы эффективности</title>
+<meta name="description" content="Реестры пестицидов, сортов и гибридов, таблицы эффективности по культурам и вредным объектам, климатические сроки для Омской области.">
+<link rel="icon" type="image/png" href="./ref/pobeg-icon.png">
+<link rel="stylesheet" href="./ref/style.css?v=e90dc639ded915b2">
+<link rel="stylesheet" href="./ref/farms.css?v=e90dc639ded915b2">
+<link rel="stylesheet" href="./ref/registry.css?v=e90dc639ded915b2">
+<link rel="stylesheet" href="./ref/efficacy-tables.css?v=e90dc639ded915b2">
+<link rel="stylesheet" href="./ref/workspace.css?v=e90dc639ded915b2">
+<link rel="stylesheet" href="./ref/home.css?v=e90dc639ded915b2">
+<link rel="stylesheet" href="./ref/public.css?v=e90dc639ded915b2">
+<script type="module" src="./ref/public.mjs?v=e90dc639ded915b2"></script>
+</head>
+<body data-view="home">
+<aside class="sidebar">
+  <a class="brand" href="./" aria-label="Защита растений — на главную" title="На главную"><img class="pobeg-logo" src="./ref/pobeg-header.png" width="248" alt="Защита растений"></a>
+  <nav class="ws-references" aria-label="Справочники"></nav>
+</aside>
+<main>
+  <p id="opening">Загружаем справочники… <a href="./">Обновить страницу</a></p>
+  <header class="topbar"><span>Справочники / <b id="breadcrumb"></b></span><a class="office-link" href="./office.html#price">Кабинет менеджера</a></header>
+  <section class="workspace">
+    <div class="heading"><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="heading-landscape" aria-hidden="true"></div></div>
+    <footer hidden></footer>
+  </section>
+  <div class="site-notice">
+    <span>Сайт находится в разработке. Коммерческая деятельность на сайте не ведётся.</span>
+    <span id="visits" hidden title="Счётчик Hits Counter. Открытия сайта за сегодня и за всё время"></span>
+  </div>
+</main>
+<div id="toast" role="status" hidden></div>
+<noscript>Для работы справочников включите JavaScript.</noscript>
+</body>
+</html>

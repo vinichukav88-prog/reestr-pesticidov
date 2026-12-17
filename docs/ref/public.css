@@ -1,0 +1,15 @@
+body:not([data-view="home"]) .sidebar nav.ws-references {display:flex;overflow-x:auto;max-width:100%;margin:0;padding:0;background:none;border:0}
+body:not([data-view="home"]) .sidebar nav.ws-references button {min-height:34px;color:white;background:none;border:0;border-radius:20px;padding:7px 11px}
+body:not([data-view="home"]) .sidebar nav.ws-references button.active {color:var(--ink);background:var(--sun)}
+body:not([data-view="home"]) .sidebar nav.ws-references button:not(.active):hover {background:#ffffff18}
+body:not([data-view="home"]) .sidebar .home-menu {max-width:100%;min-width:0}
+#opening {padding:25px 0;text-align:center}
+.topbar .office-link {color:var(--green);text-decoration:none;font-weight:600}
+.topbar .office-link:hover {text-decoration:underline}
+.site-notice {max-width:min(92%,1250px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;font:13px/1.5 'Segoe UI',sans-serif;border-top:1px solid var(--line);margin:20px auto 0;padding:14px 0 20px;color:#566954}
+#visits {font-variant-numeric:tabular-nums}
+#visits b {font-weight:600;color:var(--green)}
+@media(max-width:700px) {
+  body:not([data-view="home"]) .sidebar .home-menu {width:100%}
+  .site-notice {font-size:12px}
+}

@@ -1,4 +1,4 @@
-import {matchesSource} from './efficacy-sources.mjs?v=e90dc639ded915b2';
+import {matchesSource} from './efficacy-sources.mjs?v=6cb3064098909828';
 
 export function checkDetails(check, sources, filter, esc) {
   if (!check) return '';

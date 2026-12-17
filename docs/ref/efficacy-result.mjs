@@ -1,8 +1,8 @@
-import {metricDose,metricHeight} from './efficacy-metric.mjs?v=e90dc639ded915b2';
-import {trialDose,observationTime} from './efficacy-trial-fields.mjs?v=e90dc639ded915b2';
-import {percent,summaryLabel} from './efficacy-summary.mjs?v=e90dc639ded915b2';
-import {bilingualName} from './efficacy-names.mjs?v=e90dc639ded915b2';
-import {sourceKind} from './efficacy-sources.mjs?v=e90dc639ded915b2';
+import {metricDose,metricHeight} from './efficacy-metric.mjs?v=6cb3064098909828';
+import {trialDose,observationTime} from './efficacy-trial-fields.mjs?v=6cb3064098909828';
+import {percent,summaryLabel} from './efficacy-summary.mjs?v=6cb3064098909828';
+import {bilingualName} from './efficacy-names.mjs?v=6cb3064098909828';
+import {sourceKind} from './efficacy-sources.mjs?v=6cb3064098909828';
 
 const statuses = new Map([
   ['doi','Публикация с DOI'], ['journal','Статья'], ['conference','Материалы конференции'], ['dissertation','Диссертация'],

@@ -1,5 +1,5 @@
-import {readPublic as fetch} from './public-assets.mjs?v=e90dc639ded915b2';
-import {mergeNames} from './efficacy-aliases.mjs?v=e90dc639ded915b2';
+import {readPublic as fetch} from './public-assets.mjs?v=6cb3064098909828';
+import {mergeNames} from './efficacy-aliases.mjs?v=6cb3064098909828';
 let pending;
 
 // The supplement uses the full crop-qualified name for the same disease.

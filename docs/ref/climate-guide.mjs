@@ -1,7 +1,7 @@
-import {districts} from './omsk-locations.mjs?v=e90dc639ded915b2';
-import {loadVarieties,cropGroup,norm} from './variety-catalog.mjs?v=e90dc639ded915b2';
-import {climateModel,climateEstimate} from './climate-core.mjs?v=e90dc639ded915b2';
-import {loadClimatePoint,phaseTable} from './climate-results.mjs?v=e90dc639ded915b2';
+import {districts} from './omsk-locations.mjs?v=6cb3064098909828';
+import {loadVarieties,cropGroup,norm} from './variety-catalog.mjs?v=6cb3064098909828';
+import {climateModel,climateEstimate} from './climate-core.mjs?v=6cb3064098909828';
+import {loadClimatePoint,phaseTable} from './climate-results.mjs?v=6cb3064098909828';
 
 const months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const compare=(a,b)=>a.localeCompare(b,'ru');

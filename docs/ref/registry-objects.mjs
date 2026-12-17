@@ -1,4 +1,4 @@
-import {regulationTargets} from './regulation-targets.mjs?v=e90dc639ded915b2';
+import {regulationTargets} from './regulation-targets.mjs?v=6cb3064098909828';
 
 // Columns: filter label, registry wording, crop hosts (where the label names a host).
 // Spaces in a stem expression permit case endings, including those split by PDF line wraps.

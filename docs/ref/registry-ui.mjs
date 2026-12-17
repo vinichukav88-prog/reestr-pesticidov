@@ -1,14 +1,14 @@
-import {readPublic as fetch} from './public-assets.mjs?v=e90dc639ded915b2';
-import {linkedTargetMatches} from './registry-efficacy.mjs?v=e90dc639ded915b2';
-import {initProductEfficacy} from './registry-efficacy-ui.mjs?v=e90dc639ded915b2';
-import {filterMarkup,filterInput,bindFilter} from './search-filters.mjs?v=e90dc639ded915b2';
-import {initComparison,hasIngredientStudies,ingredientStudy} from './registry-comparison.mjs?v=e90dc639ded915b2';
-import {productLabel} from './formulation.mjs?v=e90dc639ded915b2';
-import {registryCrops} from './registry-crops.mjs?v=e90dc639ded915b2';
-import {diseases,pests,objects,objectBasis} from './registry-objects.mjs?v=e90dc639ded915b2';
-import {weeds} from './registry-weeds.mjs?v=e90dc639ded915b2';
-import {studies, evidenceFor, targetBasis} from './registry-evidence.mjs?v=e90dc639ded915b2';
-import {substanceLabel, substanceKey, registrySubstances, registryComposition, registryIngredientsKey, registryIngredientLines, groupRegistryProducts, sameFullComposition, regulationSearch, ruleMatches, registryText, registryMatches, registryDraft, registryDuplicate, resolveEvidenceRules, rateUnitNote, registryWarnings, registryFilterGroup, hasRegistryGroup} from './registry-core.mjs?v=e90dc639ded915b2';
+import {readPublic as fetch} from './public-assets.mjs?v=6cb3064098909828';
+import {linkedTargetMatches} from './registry-efficacy.mjs?v=6cb3064098909828';
+import {initProductEfficacy} from './registry-efficacy-ui.mjs?v=6cb3064098909828';
+import {filterMarkup,filterInput,bindFilter} from './search-filters.mjs?v=6cb3064098909828';
+import {initComparison,hasIngredientStudies,ingredientStudy} from './registry-comparison.mjs?v=6cb3064098909828';
+import {productLabel} from './formulation.mjs?v=6cb3064098909828';
+import {registryCrops} from './registry-crops.mjs?v=6cb3064098909828';
+import {diseases,pests,objects,objectBasis} from './registry-objects.mjs?v=6cb3064098909828';
+import {weeds} from './registry-weeds.mjs?v=6cb3064098909828';
+import {studies, evidenceFor, targetBasis} from './registry-evidence.mjs?v=6cb3064098909828';
+import {substanceLabel, substanceKey, registrySubstances, registryComposition, registryIngredientsKey, registryIngredientLines, groupRegistryProducts, sameFullComposition, regulationSearch, ruleMatches, registryText, registryMatches, registryDraft, registryDuplicate, resolveEvidenceRules, rateUnitNote, registryWarnings, registryFilterGroup, hasRegistryGroup} from './registry-core.mjs?v=6cb3064098909828';
 
 const PAGE_SIZE=30;
 const FIELDS=[['substance','Действующее вещество','Все вещества'],['culture','Культура','Все культуры'],

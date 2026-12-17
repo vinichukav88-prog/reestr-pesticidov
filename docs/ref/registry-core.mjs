@@ -1,5 +1,5 @@
-import {targetIssue} from './regulation-targets.mjs?v=e90dc639ded915b2';
-import {productNameParts, FORMULATIONS} from './formulation.mjs?v=e90dc639ded915b2';
+import {targetIssue} from './regulation-targets.mjs?v=6cb3064098909828';
+import {productNameParts, FORMULATIONS} from './formulation.mjs?v=6cb3064098909828';
 
 export const registryText = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase('ru')
   .replace(/ё/g,'е').replace(/\s+/g,' ').trim();

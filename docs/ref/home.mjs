@@ -1,5 +1,5 @@
-import {readPublic as fetch} from './public-assets.mjs?v=6cb3064098909828';
-import {landscape} from './field-landscape.mjs?v=6cb3064098909828';
+import {readPublic as fetch} from './public-assets.mjs?v=94e58412f30a73b7';
+import {landscape} from './field-landscape.mjs?v=94e58412f30a73b7';
 
 const icons={
   book:'M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',

@@ -1,4 +1,4 @@
-import {isTrialProgram} from './efficacy-spectrum.mjs?v=6cb3064098909828';
+import {isTrialProgram} from './efficacy-spectrum.mjs?v=94e58412f30a73b7';
 
 // Explicit names in the local catalogue. Order is a display preference, not a
 // potency ranking. The suffix of a name alone is never evidence of a class.

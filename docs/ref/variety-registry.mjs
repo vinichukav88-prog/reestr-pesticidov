@@ -1,7 +1,7 @@
-import {filterMarkup,filterInput,bindFilter} from './search-filters.mjs?v=6cb3064098909828';
-import {defaultCrops,filterVarieties,loadVarieties,norm,patentLabels,regionLabel,varietyTraits} from './variety-catalog.mjs?v=6cb3064098909828';
-import {canForecastVariety} from './climate-guide.mjs?v=6cb3064098909828';
-import {technologyEvidence} from './variety-technologies.mjs?v=6cb3064098909828';
+import {filterMarkup,filterInput,bindFilter} from './search-filters.mjs?v=94e58412f30a73b7';
+import {defaultCrops,filterVarieties,loadVarieties,norm,patentLabels,regionLabel,varietyTraits} from './variety-catalog.mjs?v=94e58412f30a73b7';
+import {canForecastVariety} from './climate-guide.mjs?v=94e58412f30a73b7';
+import {technologyEvidence} from './variety-technologies.mjs?v=94e58412f30a73b7';
 
 const fields=[
   ['crop','Культура','Все культуры'],

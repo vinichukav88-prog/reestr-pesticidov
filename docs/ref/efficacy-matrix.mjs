@@ -1,11 +1,11 @@
-import {summarize} from './efficacy-summary.mjs?v=6cb3064098909828';
-import {extraWeeds} from './efficacy-weed-types.mjs?v=6cb3064098909828';
-import {tableSubjects, oppositeSpectrum} from './efficacy-spectrum.mjs?v=6cb3064098909828';
-import {weeds} from './registry-weeds.mjs?v=6cb3064098909828';
-import {labelBands} from './efficacy-label-ratings.mjs?v=6cb3064098909828';
-import {sourceBands} from './efficacy-scales.mjs?v=6cb3064098909828';
-import {catalogueEntries} from './wheat-manufacturer-catalogue.mjs?v=6cb3064098909828';
-import {sourceKind, matchesSource} from './efficacy-sources.mjs?v=6cb3064098909828';
+import {summarize} from './efficacy-summary.mjs?v=94e58412f30a73b7';
+import {extraWeeds} from './efficacy-weed-types.mjs?v=94e58412f30a73b7';
+import {tableSubjects, oppositeSpectrum} from './efficacy-spectrum.mjs?v=94e58412f30a73b7';
+import {weeds} from './registry-weeds.mjs?v=94e58412f30a73b7';
+import {labelBands} from './efficacy-label-ratings.mjs?v=94e58412f30a73b7';
+import {sourceBands} from './efficacy-scales.mjs?v=94e58412f30a73b7';
+import {catalogueEntries} from './wheat-manufacturer-catalogue.mjs?v=94e58412f30a73b7';
+import {sourceKind, matchesSource} from './efficacy-sources.mjs?v=94e58412f30a73b7';
 export {sourceKind};
 
 // A change on the same plot cannot stand in for a comparison to an untreated plot.

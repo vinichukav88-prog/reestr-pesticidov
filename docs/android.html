@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Приложение для Android · Защита растений</title>
+<link rel="icon" href="./ref/pobeg-icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#183e34;font:16px/1.5 'Segoe UI',Arial,sans-serif;background:#faf8ef}
+header{background:#173f35}header div,main{width:min(92%,680px);margin:auto}
+header div{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:16px 0}
+header a{font-size:14px;color:#fff;text-decoration:none}header img{width:min(54vw,226px);display:block}
+main{padding:clamp(22px,6vh,68px) 0 24px}
+h1{font:normal clamp(30px,5vw,45px)/1.14 Georgia,serif;letter-spacing:-1.2px;margin:10px 0 12px}
+p{margin:0 0 16px}
+.intro{color:#4c6559;max-width:60ch}
+.tag{display:inline-flex;align-items:center;gap:8px;color:#3b5332;border-radius:20px;background:#e7efd7;font-size:14px;padding:4px 13px;font-weight:600}
+form{padding:clamp(15px,4vw,26px);border:1px solid #d3decb;background:#fff;border-radius:16px;margin:24px 0 18px}
+label,summary{font-weight:600}input,button,.save{font:inherit;color:inherit;border-radius:10px;min-height:49px}
+input{border:1px solid #acbea9;min-width:0;flex:auto;padding:10px 14px;width:100%}
+.row{display:flex;gap:10px;margin:9px 0;flex-wrap:wrap}
+.row input{flex:1 1 240px}
+button,.save{background:#195540;color:#fff;cursor:pointer;font-weight:600;border:0;padding:12px 20px}
+button:disabled{opacity:.68;cursor:wait}
+button:hover,.save:hover{background:#103f30}
+.save{display:block;text-align:center;text-decoration:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #d59915;outline-offset:2px}
+#state,small{font-size:14px;color:#466556}
+#state[data-error]{color:#99372a}
+progress{width:100%;height:13px;accent-color:#247553}
+details{padding:14px 0;border-bottom:1px solid #d5ddce}
+summary{cursor:pointer}
+details p{margin-top:12px}ol{padding-left:24px;margin:12px 0 0}li{margin-bottom:8px}
+footer{font-size:13px;margin-top:24px;color:#556959}
+@media(max-width:510px){button{width:100%}header a{font-size:13px}}
+</style>
+<script type="module" src="./android-download.mjs?v=abdefa1280c56666"></script>
+</head>
+<body>
+<header><div><a href="./"><img src="./ref/pobeg-header.png" alt="Защита растений"></a><a href="./">К справочникам</a></div></header>
+<main>
+<span class="tag">Android 8.0 и новее</span>
+<h1>Справочники для Android</h1>
+<p class="intro">Реестр пестицидов, страницы PDF и таблицы эффективности работают и без интернета. Избранное хранится на телефоне.</p>
+<strong id="version">Приложение «Защита растений»</strong>
+<form id="download" method="post">
+<label for="password">Пароль кабинета менеджера</label>
+<div class="row"><input type="password" id="password" autocomplete="current-password" autocapitalize="none" placeholder="Введите пароль" required><button disabled>Скачать APK</button></div>
+<progress hidden value="0" max="100"></progress>
+<div id="state" aria-live="polite" role="status">Проверяем выпуск…</div>
+<a id="save" class="save" hidden>Сохранить APK ещё раз</a>
+<noscript>Для скачивания включите JavaScript.</noscript>
+</form>
+<details open><summary>Как установить или обновить</summary>
+<ol>
+<li>Откройте эту страницу на телефоне и скачайте файл.</li>
+<li>Откройте APK из загрузок. Если Android запросит разрешение на установку из браузера, разрешите её и вернитесь к установке. После установки разрешение можно отключить.</li>
+<li>Нажмите «Установить» или «Обновить». <strong>Старую версию не удаляйте</strong>, чтобы сохранить избранное.</li>
+</ol>
+<p>Начиная с версии 1.1.0 приложение само предложит дальнейшие обновления. Для ручной проверки нажмите круговые стрелки вверху экрана.</p>
+</details>
+<details><summary>Что нового</summary><p id="notes"></p></details>
+<footer>Сайт находится в разработке. Коммерческая деятельность на сайте не ведётся.</footer>
+</main></body></html>

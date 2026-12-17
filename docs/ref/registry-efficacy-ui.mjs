@@ -1,12 +1,12 @@
-import {loadEfficacyData} from './efficacy-data.mjs?v=6cb3064098909828';
-import {overviewIndex} from './efficacy-overview.mjs?v=6cb3064098909828';
-import {productMatrix} from './registry-efficacy.mjs?v=6cb3064098909828';
-import {percent,summaryLabel} from './efficacy-summary.mjs?v=6cb3064098909828';
-import {targetIssue} from './regulation-targets.mjs?v=6cb3064098909828';
-import {registryText} from './registry-core.mjs?v=6cb3064098909828';
-import {assessment,resultHTML} from './efficacy-result.mjs?v=6cb3064098909828';
-import {levels,selectRecords,displayedResult,rating} from './efficacy-matrix.mjs?v=6cb3064098909828';
-import {bilingualName} from './efficacy-names.mjs?v=6cb3064098909828';
+import {loadEfficacyData} from './efficacy-data.mjs?v=94e58412f30a73b7';
+import {overviewIndex} from './efficacy-overview.mjs?v=94e58412f30a73b7';
+import {productMatrix} from './registry-efficacy.mjs?v=94e58412f30a73b7';
+import {percent,summaryLabel} from './efficacy-summary.mjs?v=94e58412f30a73b7';
+import {targetIssue} from './regulation-targets.mjs?v=94e58412f30a73b7';
+import {registryText} from './registry-core.mjs?v=94e58412f30a73b7';
+import {assessment,resultHTML} from './efficacy-result.mjs?v=94e58412f30a73b7';
+import {levels,selectRecords,displayedResult,rating} from './efficacy-matrix.mjs?v=94e58412f30a73b7';
+import {bilingualName} from './efficacy-names.mjs?v=94e58412f30a73b7';
 
 const labels=new Map(levels);
 const colors=levels.slice(1).map(([tone,name])=>`<span><i class="em-${tone}"></i>${name}</span>`).join('');

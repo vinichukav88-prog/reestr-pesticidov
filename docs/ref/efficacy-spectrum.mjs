@@ -1,4 +1,4 @@
-import {isSafener} from './registry-core.mjs?v=6cb3064098909828';
+import {isSafener} from './registry-core.mjs?v=94e58412f30a73b7';
 
 // In the trial catalogue a named sequence occupies its own column. The
 // programme title is never a chemical identifier for a registered product.

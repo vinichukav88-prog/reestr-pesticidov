@@ -1,6 +1,6 @@
-import {phaseFamily} from './phase-core.mjs?v=6cb3064098909828';
-import {fieldStages} from './field-crop-models.mjs?v=6cb3064098909828';
-import {norm,sowingForm} from './variety-catalog.mjs?v=6cb3064098909828';
+import {phaseFamily} from './phase-core.mjs?v=94e58412f30a73b7';
+import {fieldStages} from './field-crop-models.mjs?v=94e58412f30a73b7';
+import {norm,sowingForm} from './variety-catalog.mjs?v=94e58412f30a73b7';
 // Published NDAWN/MCO thresholds in Fahrenheit degree-days, converted as differences (5/9).
 // Missing phase mappings are intentional. No interpolation or cultivar coefficients.
 const raw={wheat:{leaf2:[395,395],leaf3:[538,538],tillerStart:[538,538],tillerEnd:[824,967],flagStart:[1181,1181],flagFull:[1255,1255],boot:[1396,1396],headingStart:[1567,1567],headingEnd:[1682,1682],flowerStart:[1739,1739],flowerEnd:[1768,1768]},sunflower:{leaf2:[276,276],leaf4:[347,347],leaf6:[417,417],leaf8:[487,487],leaf10:[557,557],bud:[1048,1048],flowerStart:[1609,1609],flowerEnd:[1889,1889],mature:[2310,2310]}};

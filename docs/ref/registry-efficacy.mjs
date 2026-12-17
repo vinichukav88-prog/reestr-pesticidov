@@ -1,10 +1,10 @@
-import {registrySubstances, registryText} from './registry-core.mjs?v=6cb3064098909828';
-import {registryCrops} from './registry-crops.mjs?v=6cb3064098909828';
-import {weeds, weedBasis} from './registry-weeds.mjs?v=6cb3064098909828';
-import {objects,objectBasis} from './registry-objects.mjs?v=6cb3064098909828';
-import {actives,productKey,independentTone,median} from './efficacy-overview.mjs?v=6cb3064098909828';
+import {registrySubstances, registryText} from './registry-core.mjs?v=94e58412f30a73b7';
+import {registryCrops} from './registry-crops.mjs?v=94e58412f30a73b7';
+import {weeds, weedBasis} from './registry-weeds.mjs?v=94e58412f30a73b7';
+import {objects,objectBasis} from './registry-objects.mjs?v=94e58412f30a73b7';
+import {actives,productKey,independentTone,median} from './efficacy-overview.mjs?v=94e58412f30a73b7';
 
-import {regulationTargets,targetIssue,purposeOnly} from './regulation-targets.mjs?v=6cb3064098909828';
+import {regulationTargets,targetIssue,purposeOnly} from './regulation-targets.mjs?v=94e58412f30a73b7';
 
 const objectNames=[...objects.values()].filter(o=>!o.filterOnly);
 const norm=registryText;

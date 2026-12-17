@@ -1,4 +1,4 @@
-import {russianName} from './efficacy-names.mjs?v=6cb3064098909828';
+import {russianName} from './efficacy-names.mjs?v=94e58412f30a73b7';
 
 // Exact translations only. Never turn a genus, joint count, seed assay or
 // unspecified species into a field rating for one specific pathogen.

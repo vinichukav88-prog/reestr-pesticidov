@@ -1,7 +1,7 @@
-import {buildCultureMatrices, sourceKind} from './efficacy-matrix.mjs?v=28989526609d61c5';
-import {sourceOptions, matchesSource} from './efficacy-sources.mjs?v=28989526609d61c5';
-import {bilingualName} from './efficacy-names.mjs?v=28989526609d61c5';
-import {filterText} from './search-filters.mjs?v=28989526609d61c5';
+import {buildCultureMatrices, sourceKind} from './efficacy-matrix.mjs?v=423a34167a2df07f';
+import {sourceOptions, matchesSource} from './efficacy-sources.mjs?v=423a34167a2df07f';
+import {bilingualName} from './efficacy-names.mjs?v=423a34167a2df07f';
+import {filterText} from './search-filters.mjs?v=423a34167a2df07f';
 
 export const types = ['Двудольные', 'Злаковые', 'Другие сорняки', 'Болезни', 'Вредители'];
 const byCount = (a,b) => b.count - a.count || a.name.localeCompare(b.name, 'ru');

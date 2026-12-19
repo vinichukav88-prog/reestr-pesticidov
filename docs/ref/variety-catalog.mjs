@@ -1,5 +1,5 @@
-import {readPublic as fetch} from './public-assets.mjs?v=28989526609d61c5';
-import {technologyEvidence} from './variety-technologies.mjs?v=28989526609d61c5';
+import {readPublic as fetch} from './public-assets.mjs?v=423a34167a2df07f';
+import {technologyEvidence} from './variety-technologies.mjs?v=423a34167a2df07f';
 export const norm = value => String(value ?? '').trim().toLocaleLowerCase('ru').replaceAll('ё','е');
 export const regionNames = {
   '1':'Северный','2':'Северо-Западный','3':'Центральный','4':'Волго-Вятский',

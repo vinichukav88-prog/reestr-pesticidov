@@ -1,7 +1,7 @@
-import {studies} from './registry-evidence.mjs?v=28989526609d61c5';
-import {substanceKey,registryText} from './registry-core.mjs?v=28989526609d61c5';
-import {weedSourceRows} from './registry-weed-sources.mjs?v=28989526609d61c5';
-import {septoriaEvidence} from './registry-septoria.mjs?v=28989526609d61c5';
+import {studies} from './registry-evidence.mjs?v=423a34167a2df07f';
+import {substanceKey,registryText} from './registry-core.mjs?v=423a34167a2df07f';
+import {weedSourceRows} from './registry-weed-sources.mjs?v=423a34167a2df07f';
+import {septoriaEvidence} from './registry-septoria.mjs?v=423a34167a2df07f';
 
 const doi=(id)=>[['Исследование · DOI '+id,'https://doi.org/'+id]];
 const ratings=[];

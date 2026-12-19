@@ -1,4 +1,4 @@
-import {sourceKind} from './efficacy-sources.mjs?v=28989526609d61c5';
+import {sourceKind} from './efficacy-sources.mjs?v=423a34167a2df07f';
 
 const independentTypes=new Set(['guide','government_guide','official','expert','extension','university','university_extension','review','rosselhozcenter','regulator','regulatory']);
 export function independent(r){

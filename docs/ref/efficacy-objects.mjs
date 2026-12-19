@@ -1,9 +1,9 @@
-import {registryText} from './registry-core.mjs?v=28989526609d61c5';
-import {weeds} from './registry-weeds.mjs?v=28989526609d61c5';
-import {allCrops} from './efficacy-overview.mjs?v=28989526609d61c5';
-import {displayedResult, selectRecords} from './efficacy-matrix.mjs?v=28989526609d61c5';
-import {organizeColumns} from './efficacy-families.mjs?v=28989526609d61c5';
-import {bilingualName, russianName} from './efficacy-names.mjs?v=28989526609d61c5';
+import {registryText} from './registry-core.mjs?v=423a34167a2df07f';
+import {weeds} from './registry-weeds.mjs?v=423a34167a2df07f';
+import {allCrops} from './efficacy-overview.mjs?v=423a34167a2df07f';
+import {displayedResult, selectRecords} from './efficacy-matrix.mjs?v=423a34167a2df07f';
+import {organizeColumns} from './efficacy-families.mjs?v=423a34167a2df07f';
+import {bilingualName, russianName} from './efficacy-names.mjs?v=423a34167a2df07f';
 
 const collator = new Intl.Collator('ru', {numeric:true});
 const cycles = new Map();

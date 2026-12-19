@@ -1,4 +1,4 @@
-import {weedBasis} from './registry-weeds.mjs?v=28989526609d61c5';
+import {weedBasis} from './registry-weeds.mjs?v=423a34167a2df07f';
 // Each record describes one independently tested active ingredient.
 export const studies = {
   sow: {label:'Осот полевой', species:'Sonchus arvensis', ingredient:'Клопиралид', doi:'10.1017/S0043174500058082',

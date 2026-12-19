@@ -1,5 +1,5 @@
-import {registryText, substanceKey} from './registry-core.mjs?v=28989526609d61c5';
-import {objects, objectBasis} from './registry-objects.mjs?v=28989526609d61c5';
+import {registryText, substanceKey} from './registry-core.mjs?v=423a34167a2df07f';
+import {objects, objectBasis} from './registry-objects.mjs?v=423a34167a2df07f';
 
 const target = 'Септориоз';
 const evidence = [];

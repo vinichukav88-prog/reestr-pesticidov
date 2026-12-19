@@ -1,6 +1,6 @@
-import {readPublic as fetch} from './public-assets.mjs?v=28989526609d61c5';
-import {dayLabel} from './climate-core.mjs?v=28989526609d61c5';
-import {PHASES} from './phase-core.mjs?v=28989526609d61c5';
+import {readPublic as fetch} from './public-assets.mjs?v=423a34167a2df07f';
+import {dayLabel} from './climate-core.mjs?v=423a34167a2df07f';
+import {PHASES} from './phase-core.mjs?v=423a34167a2df07f';
 
 const cache=new Map();
 function archiveFile(path){

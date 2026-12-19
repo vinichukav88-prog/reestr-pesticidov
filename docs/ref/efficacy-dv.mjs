@@ -1,7 +1,7 @@
-import {readPublic as fetch} from './public-assets.mjs?v=28989526609d61c5';
-import {weeds} from './registry-weeds.mjs?v=28989526609d61c5';
-import {registryText} from './registry-core.mjs?v=28989526609d61c5';
-import {filterMarkup,bindFilter,filterInput,filterText} from './search-filters.mjs?v=28989526609d61c5';
+import {readPublic as fetch} from './public-assets.mjs?v=423a34167a2df07f';
+import {weeds} from './registry-weeds.mjs?v=423a34167a2df07f';
+import {registryText} from './registry-core.mjs?v=423a34167a2df07f';
+import {filterMarkup,bindFilter,filterInput,filterText} from './search-filters.mjs?v=423a34167a2df07f';
 
 const targetFields=[
   ['weed','Сорняк','Все виды'],['disease','Болезнь','Все'],['pest','Вредитель','Все']

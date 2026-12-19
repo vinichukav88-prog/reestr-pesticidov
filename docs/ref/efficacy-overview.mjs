@@ -1,7 +1,7 @@
-import {independent,summarize} from './efficacy-summary.mjs?v=28989526609d61c5';
-import {band,buildCultureMatrices, selectRecords, displayedResult, cellAppearance, rating, sourceKind} from './efficacy-matrix.mjs?v=28989526609d61c5';
-import {registryText, substanceKey, isSafener} from './registry-core.mjs?v=28989526609d61c5';
-import {isTrialProgram} from './efficacy-spectrum.mjs?v=28989526609d61c5';
+import {independent,summarize} from './efficacy-summary.mjs?v=423a34167a2df07f';
+import {band,buildCultureMatrices, selectRecords, displayedResult, cellAppearance, rating, sourceKind} from './efficacy-matrix.mjs?v=423a34167a2df07f';
+import {registryText, substanceKey, isSafener} from './registry-core.mjs?v=423a34167a2df07f';
+import {isTrialProgram} from './efficacy-spectrum.mjs?v=423a34167a2df07f';
 
 export const allCrops = 'Все культуры';
 export function actives(names) {

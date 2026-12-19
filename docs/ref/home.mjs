@@ -1,5 +1,5 @@
-import {readPublic as fetch} from './public-assets.mjs?v=28989526609d61c5';
-import {landscape} from './field-landscape.mjs?v=28989526609d61c5';
+import {readPublic as fetch} from './public-assets.mjs?v=423a34167a2df07f';
+import {landscape} from './field-landscape.mjs?v=423a34167a2df07f';
 
 const icons={
   molecule:'M10 4h4m-3 0v6l-7 9a1.3 1.3 0 0 0 1 2h14a1.3 1.3 0 0 0 1-2l-7-9V4M8 14h8M11 17h.3',

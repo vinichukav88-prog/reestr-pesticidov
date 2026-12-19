@@ -1,7 +1,8 @@
-import {readPublic as fetch} from './public-assets.mjs?v=94e58412f30a73b7';
-import {landscape} from './field-landscape.mjs?v=94e58412f30a73b7';
+import {readPublic as fetch} from './public-assets.mjs?v=28989526609d61c5';
+import {landscape} from './field-landscape.mjs?v=28989526609d61c5';
 
 const icons={
+  molecule:'M10 4h4m-3 0v6l-7 9a1.3 1.3 0 0 0 1 2h14a1.3 1.3 0 0 0 1-2l-7-9V4M8 14h8M11 17h.3',
   book:'M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14',
   grid:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 3v18m6 0V3M3 9h18M3 15h18',
   wheat:'M3 21 18 6m-4 4Q9 9 11 3q5 2 3 7Zm-4 4q-5-1-3-7 5 2 3 7Zm-4 4q-5-1-3-7 5 2 3 7Zm8-8q1 5 7 3-2-5-7-3Zm-4 4q1 5 7 3-2-5-7-3Zm-4 4q1 5 7 3-2-5-7-3ZM17 7q-1-5 5-5 0 6-5 5Z',
@@ -44,7 +45,9 @@ const tools=[
   ['list',item('order','Заявка'),item('multi-order','Сводная заявка'),item('deliveries','Отгрузки')],
   ['file',item('exchange','Предложения и отчёты')]
 ];
-export function initHome(navigate,productCount){
+export function initHome(navigate,productCount,includeDv=false){
+  const priority=entries.slice(0,2);
+  if(includeDv)priority.splice(1,0,['efficacy-dv','molecule','Эффективность ДВ','Выберите культуру и вредные объекты. Сравните действующие вещества и смеси в одном опыте, проверьте дозы и найдите препараты в реестре.']);
   const sidebar=document.querySelector('.sidebar'),brand=sidebar.querySelector('.brand');
   const refs=sidebar.querySelector('.ws-references');
   refs.id='ref-links';
@@ -57,7 +60,7 @@ export function initHome(navigate,productCount){
   const primary=document.querySelector('main');
   primary.insertAdjacentHTML('afterbegin',`<section id="start" hidden aria-label="Главная">
     <div class="start-directory"><h1>Справочники</h1>
-      <div class="start-priority">${entries.slice(0,2).map(entry).join('')}</div>
+      <div class="start-priority">${priority.map(entry).join('')}</div>
       <div class="start-varieties" role="group" aria-label="Выбор сорта и прогноз фаз развития">${entries.slice(2).map(entry).join('')}</div>
     </div>
     <section class="start-office" aria-labelledby="office-title">

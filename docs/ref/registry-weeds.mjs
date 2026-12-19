@@ -95,7 +95,7 @@ function groupMatch(text,weed){
   }
   return '';
 }
-import {regulationTargets} from './regulation-targets.mjs?v=94e58412f30a73b7';
+import {regulationTargets} from './regulation-targets.mjs?v=28989526609d61c5';
 const prepared=new WeakMap();
 function weedText(rule){
   if(prepared.has(rule))return prepared.get(rule);

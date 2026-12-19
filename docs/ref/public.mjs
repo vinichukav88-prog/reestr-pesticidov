@@ -1,10 +1,11 @@
-import {initHome} from './home.mjs?v=94e58412f30a73b7';
-import {initSelectFilters} from './search-filters.mjs?v=94e58412f30a73b7';
-import {initVarietyRegistry} from './variety-registry.mjs?v=94e58412f30a73b7';
-import {initRegistry} from './registry-ui.mjs?v=94e58412f30a73b7';
-import {initEfficacyTables} from './efficacy-tables.mjs?v=94e58412f30a73b7';
-import {initClimateGuide} from './climate-guide.mjs?v=94e58412f30a73b7';
-import {sectionArt} from './section-landscapes.mjs?v=94e58412f30a73b7';
+import {initHome} from './home.mjs?v=28989526609d61c5';
+import {initSelectFilters} from './search-filters.mjs?v=28989526609d61c5';
+import {initVarietyRegistry} from './variety-registry.mjs?v=28989526609d61c5';
+import {initRegistry} from './registry-ui.mjs?v=28989526609d61c5';
+import {initEfficacyTables} from './efficacy-tables.mjs?v=28989526609d61c5';
+import {initDv} from './efficacy-dv.mjs?v=28989526609d61c5';
+import {initClimateGuide} from './climate-guide.mjs?v=28989526609d61c5';
+import {sectionArt} from './section-landscapes.mjs?v=28989526609d61c5';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,18 +28,19 @@ function save(next) {
   try {localStorage.setItem(favoritesKey,JSON.stringify(publicData.registryFavorites));}
   catch {toast('Избранное сохранено только до закрытия страницы.');}
 }
-const views=['registry','efficacy-tables','varieties','climate-guide'];
+const views=['registry','efficacy-dv','efficacy-tables','varieties','climate-guide'];
 const varieties=initVarietyRegistry({esc,navigate});
 const registry=initRegistry({getData:()=>publicData,save,esc,toast,navigate,showProduct:(_,draft)=>{
   location.assign('./office.html#price?add='+encodeURIComponent(draft.registration));
 }});
 const tables=initEfficacyTables({esc,navigate});
+const dv=initDv({esc,navigate});
 const climate=initClimateGuide(esc);
 const nav=document.querySelector('.ws-references');
 nav.insertAdjacentHTML('beforeend','<button type="button" class="nav" data-view="climate-guide">Климатические сроки</button>');
-const home=initHome(navigate,registry.productCount);
+const home=initHome(navigate,registry.productCount,true);
 document.querySelector('#start .start-directory').insertAdjacentHTML('beforeend',
-  '<a class="download-app" href="./android.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 6v8m-3-3 3 3 3-3m-4 7h2"/></svg><span><b>Скачать APK для Android</b><small>Реестр и таблицы без интернета · Скачивание по паролю</small></span><span aria-hidden="true">↓</span></a>');
+  '<a class="download-app" href="./android.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 6v8m-3-3 3 3 3-3m-4 7h2"/></svg><span><b>Скачать APK для Android</b><small>Реестр, таблицы и оценки ДВ без интернета · Скачивание по паролю</small></span><span aria-hidden="true">↓</span></a>');
 nav.addEventListener('click',e=>{
   const button=e.target.closest('button[data-view]');
   if (button) navigate(button.dataset.view);
@@ -60,6 +62,7 @@ function navigate(view,selection){
   varieties.render(view);
   climate.render(view,view==='climate-guide'?selection:null);
   tables.render(view);
+  dv.render(view,selection);
   home.render(view);
   window.scrollTo(0,0);
 }

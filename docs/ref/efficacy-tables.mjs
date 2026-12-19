@@ -1,16 +1,16 @@
-import {summaryLabel} from './efficacy-summary.mjs?v=94e58412f30a73b7';
-import {buildCultureMatrices, displayedResult, cellAppearance, levels} from './efficacy-matrix.mjs?v=94e58412f30a73b7';
-import {organizeColumns, headerLines} from './efficacy-families.mjs?v=94e58412f30a73b7';
-import {hasDose, assessment, resultHTML, valueOf, sourceLink} from './efficacy-result.mjs?v=94e58412f30a73b7';
-import {overviewIndex, allCrops, combinedTable, actives} from './efficacy-overview.mjs?v=94e58412f30a73b7';
-import {initTableHelp, types} from './efficacy-table-help.mjs?v=94e58412f30a73b7';
-import {sourceOptions, matchesSource} from './efficacy-sources.mjs?v=94e58412f30a73b7';
-import {loadEfficacyData} from './efficacy-data.mjs?v=94e58412f30a73b7';
-import {checkDetails} from './efficacy-checks.mjs?v=94e58412f30a73b7';
-import {bilingualName} from './efficacy-names.mjs?v=94e58412f30a73b7';
+import {summaryLabel} from './efficacy-summary.mjs?v=28989526609d61c5';
+import {buildCultureMatrices, displayedResult, cellAppearance, levels} from './efficacy-matrix.mjs?v=28989526609d61c5';
+import {organizeColumns, headerLines} from './efficacy-families.mjs?v=28989526609d61c5';
+import {hasDose, assessment, resultHTML, valueOf, sourceLink} from './efficacy-result.mjs?v=28989526609d61c5';
+import {overviewIndex, allCrops, combinedTable, actives} from './efficacy-overview.mjs?v=28989526609d61c5';
+import {initTableHelp, types} from './efficacy-table-help.mjs?v=28989526609d61c5';
+import {sourceOptions, matchesSource} from './efficacy-sources.mjs?v=28989526609d61c5';
+import {loadEfficacyData} from './efficacy-data.mjs?v=28989526609d61c5';
+import {checkDetails} from './efficacy-checks.mjs?v=28989526609d61c5';
+import {bilingualName} from './efficacy-names.mjs?v=28989526609d61c5';
 
-import {registryText} from './registry-core.mjs?v=94e58412f30a73b7';
-import {objectChoices, objectMatrix} from './efficacy-objects.mjs?v=94e58412f30a73b7';
+import {registryText} from './registry-core.mjs?v=28989526609d61c5';
+import {objectChoices, objectMatrix} from './efficacy-objects.mjs?v=28989526609d61c5';
 
 const title = 'Таблицы эффективности';
 const orderField = `<label class="em-order">Порядок <select>

@@ -1,4 +1,4 @@
-import {fieldStages} from './field-crop-models.mjs?v=94e58412f30a73b7';
+import {fieldStages} from './field-crop-models.mjs?v=28989526609d61c5';
 // Ordered planning labels. They do not establish product registrations or thermal targets.
 export const PHASES={
  wheat:[['leaf2','2 листа'],['leaf3','3 листа'],['tillerStart','Начало кущения'],['tillerEnd','Конец кущения'],['stemStart','Начало выхода в трубку'],['node1','1-й узел'],['node2','2-й узел'],['flagStart','Появление флагового листа'],['flagFull','Флаговый лист развёрнут'],['boot','Влагалище флагового листа вздуто'],['headingStart','Начало колошения'],['headingEnd','Конец колошения'],['flowerStart','Начало цветения'],['flowerEnd','Конец цветения'],['milk','Молочная спелость'],['wax','Восковая спелость'],['ripe','Полная спелость']],

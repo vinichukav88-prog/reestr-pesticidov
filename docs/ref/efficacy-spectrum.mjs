@@ -1,9 +1,9 @@
-import {isSafener} from './registry-core.mjs?v=94e58412f30a73b7';
+import {isSafener} from './registry-core.mjs?v=28989526609d61c5';
 
 // In the trial catalogue a named sequence occupies its own column. The
 // programme title is never a chemical identifier for a registered product.
 export function isTrialProgram(ingredients) {
-  return ingredients?.length===1 && /^Программа «.+ → .+»$/u.test(ingredients[0]);
+  return ingredients?.length===1 && /^Программа «(?:.+ → .+|.+ и .+ \((?:порядок не указан|способ сочетания не уточнён)\))»$/u.test(ingredients[0]);
 }
 
 // Narrow single-active uses only. Do not infer spectrum from a chemistry or
@@ -42,18 +42,19 @@ export function oppositeSpectrum(ingredients,group) {
   return !!target&&target!==group;
 }
 
-// A named tank partner (including an adjuvant) is part of the trial, never
-// evidence for the narrow active alone. Keep the original record and actives
-// for the dialog, but give these exceptions a distinct, unregistered column.
+// Keep signed tank treatments separate from their individual ingredients.
+// An adjuvant belongs in the conditions and does not expand the crop spectrum.
 export function tableSubjects(page,group) {
-  if(page.category!=='Сорняки'||!['Двудольные','Злаковые'].includes(group))return page.subjects;
-  const rows=[];
+  const checkSpectrum=page.category==='Сорняки'&&['Двудольные','Злаковые'].includes(group);
+  // Equivalent titles can occur under separate source spellings. Collect the
+  // entire page before making a column, so later subjects cannot erase earlier ones.
+  const rows=[], mixes=new Map();
   for(const subject of page.subjects){
-    const opposite=oppositeSpectrum(subject.ingredients,group);
+    const opposite=checkSpectrum&&oppositeSpectrum(subject.ingredients,group);
     if(!opposite && !subject.observations.some(o=>o.audit?.tankMix)){rows.push(subject);continue;}
     if(!opposite)rows.push({...subject,observations:subject.observations.filter(o=>!o.audit?.tankMix)});
-    const mixes=new Map();
     for(const o of subject.observations){
+      if(o.audit?.adjuvant&&!o.audit.tankMix)continue;
       const title=o.audit?.tankMix || o.tankMix || o.treatment || '';
       // A surfactant alone does not add another herbicide to a narrow active.
       if(opposite && !o.audit?.program && !title.includes('→') &&
@@ -63,8 +64,7 @@ export function tableSubjects(page,group) {
       if(!mixes.has(tank))mixes.set(tank,{ingredients:subject.ingredients,tank,ruleIds:[],observations:[]});
       mixes.get(tank).observations.push(o);
     }
-    rows.push(...mixes.values());
   }
-  return rows;
+  return rows.concat([...mixes.values()]);
 }
 

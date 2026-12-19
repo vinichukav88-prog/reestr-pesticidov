@@ -1,8 +1,8 @@
-import {metricDose,metricHeight} from './efficacy-metric.mjs?v=94e58412f30a73b7';
-import {trialDose,observationTime} from './efficacy-trial-fields.mjs?v=94e58412f30a73b7';
-import {percent,summaryLabel} from './efficacy-summary.mjs?v=94e58412f30a73b7';
-import {bilingualName} from './efficacy-names.mjs?v=94e58412f30a73b7';
-import {sourceKind} from './efficacy-sources.mjs?v=94e58412f30a73b7';
+import {metricDose,metricHeight} from './efficacy-metric.mjs?v=28989526609d61c5';
+import {trialDose,observationTime} from './efficacy-trial-fields.mjs?v=28989526609d61c5';
+import {percent,summaryLabel} from './efficacy-summary.mjs?v=28989526609d61c5';
+import {bilingualName} from './efficacy-names.mjs?v=28989526609d61c5';
+import {sourceKind} from './efficacy-sources.mjs?v=28989526609d61c5';
 
 const statuses = new Map([
   ['doi','Публикация с DOI'], ['journal','Статья'], ['conference','Материалы конференции'], ['dissertation','Диссертация'],
@@ -114,6 +114,7 @@ function describe(record,heading,esc) {
     const treatment=product&&!facts[3][1].includes(product)?product:'';
     add('Препарат или вариант опыта',treatment);
     add('Культура и сорт',[a.crop||crop||o.cropType||source.cropType,a.variety].filter(Boolean).join(' · '));
+    add('Адъювант',a.adjuvant);
     add('Срок учёта',observationTime(o));
     if(source.series==='ndsu-hettinger'&&/\boz\/a\b/iu.test(facts[3][1]))
       add('Единицы источника','oz/A — унции на акр. Вид унции в таблице не уточнён.');
@@ -138,11 +139,17 @@ function describe(record,heading,esc) {
   const conditions=[pair(facts[0]),pair(facts[2]),
     ...details.slice(0,2).map(x=>pair(x)),pair([facts[4][0],metricHeight(facts[4][1])]),pair([facts[5][0],metricHeight(facts[5][1])]),...details.slice(2).map(x=>pair(x))];
   const note=study&&facts[3][1]===empty
-    ?'Дозировка не подтверждена. Оценку нельзя привязать к конкретной норме применения.'
+    ?'Дозировка не подтверждена. Оценку нельзя привязать к конкретной норме применения.'+(a.conflict?' Есть расхождение в данных опыта. Оценка не влияет на итоговый цвет.':'')
     :needsRateCheck(a)?'Дозировка или единицы требуют уточнения.'+(a.conflict?' Есть расхождение в данных опыта. Оценка не влияет на итоговый цвет.':'')
     :a.conflict?'В данных опыта есть противоречие. Оценка показана для справки и не влияет на итоговый цвет.':'';
   const point=a.point==='ratio'?'Расчёт по исходным значениям опыта и контроля':a.point==='reported'?'Оценка из публикации':derivedNote(o);
-  const mix=a.program?'Оценка программы на момент учёта.':study&&!a.note&&/\s\+\s/.test(o.treatment||'')?'Оценка всего варианта опыта. Вклад отдельных компонентов не определён.':'';
+  const mix=a.mixedFormulations?'Сводная оценка включает баковые смеси и готовый препарат в разные годы.':
+    a.tankUnclear?(a.program?'Оценка программы на момент учёта.':'Оценка всего варианта опыта.')+' Внесение в одном баке не подтверждено.':
+    a.program?'Оценка программы на момент учёта.':
+    a.tankMix?'Оценка баковой смеси. Вклад отдельных препаратов не определён.':
+    a.adjuvantComparison?'Сравнение вариантов с адъювантом и без него.':
+    a.adjuvant?'Оценка относится к препарату с адъювантом.':
+    study&&!a.note&&/\s\+\s/.test(o.treatment||'')?'Оценка всего варианта опыта. Вклад отдельных компонентов не определён.':'';
   const focused=study?line([o.conditions]):line([source.region!==facts[2][1]&&source.region, o.treatment,o.conditions]);
   const measurement=line([assessmentNote,metric,point]);
   const where=line([a.locator||source.locator,o.originalLabel?'Название в исходной записи · '+o.originalLabel:'']);
